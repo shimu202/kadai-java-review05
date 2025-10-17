@@ -24,9 +24,9 @@ public class Review05 {
 			pstmt = con.prepareStatement(sql);
 
 			System.out.println("検索キーワードを入力してください >");
-			String input = keyIn();
+			Integer input = keyInNum();
 
-			pstmt.setString(1, input);
+			pstmt.setInt(1, input);
 
 			rs = pstmt.executeQuery();
 			
@@ -77,16 +77,26 @@ public class Review05 {
 		}
 	}
 
-	private static String keyIn() {
+	private static  String keyIn() {
 		String line = null;
 		try {
 			BufferedReader key = new BufferedReader(new InputStreamReader(System.in));
-			line = key.readLine();
+            line = key.readLine();
 		} catch (IOException e) {
-
 			
 		}
 		return line;
 
 	}
+	
+	private static int keyInNum() {
+        int result = 0;
+        try {
+            result = Integer.parseInt(keyIn());
+        } catch (NumberFormatException e) {
+        }
+        return result;
+    }
+	
+	
 }
